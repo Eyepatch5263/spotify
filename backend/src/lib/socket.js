@@ -2,9 +2,13 @@ const { Server } = require("socket.io")
 const Messsage = require("../models/message.model")
 
 const initializeSocket = (server) => {
+    const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:3000")
+        .split(",")
+        .map((origin) => origin.trim())
+        .filter(Boolean)
     const io = new Server(server, {
         cors: {
-            origin: "http://localhost:3000",
+            origin: allowedOrigins,
             credentials: true
         }
     })
@@ -33,7 +37,7 @@ const initializeSocket = (server) => {
             try {
                 const { senderId, receiverId, content } = data
                 const message = await Messsage.create({ senderId, receiverId, content })
-                const receiverSocketId = userSocket.get(senderId)
+                const receiverSocketId = userSocket.get(receiverId)
                 if (receiverSocketId) {
                     io.to(receiverSocketId).emit("receive_message", message)
                 }

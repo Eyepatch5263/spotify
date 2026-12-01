@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Discover"},{"path":"/chat","title":"Chat"},{"path":"/albums/:albumId","title":"Album"},{"path":"/admin","title":"Admin"},{"path":"/authcallback","title":"Auth callback"},{"path":"/sso-callback","title":"SSO callback"}]}

@@ -3,19 +3,29 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    ports: 
+    ports:
       - "5000:5000"
     environment:
-      - MONGO_DB_URI=mongodb://root:example@spotify-mongo-1:27017/Spotify?authSource=admin
+      MONGO_DB_URI: mongodb://root:example@mongo:27017/Spotify?authSource=admin
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:3000}
     env_file:
-      - ./backend/.env
+      - path: ./backend/.env
+        required: false
     networks:
       - custom-network
+    depends_on:
+      - mongo
 
   spotify-frontend:
-    image: eyepatch5263/spotify-frontend
-    env_file:
-      - ./frontend/.env.local
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000/api}
+        NEXT_PUBLIC_SOCKET_URL: ${NEXT_PUBLIC_SOCKET_URL:-http://localhost:5000}
+        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:-}
+    environment:
+      PORT: 3000
     networks:
       - custom-network
     depends_on:
@@ -35,7 +45,7 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: example
-      MONGODB_INITDB_DATABASE: Spotify
+      MONGO_INITDB_DATABASE: Spotify
 
 volumes:
   mongo-data:

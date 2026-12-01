@@ -1,50 +1,39 @@
-# React + TypeScript + Vite
+# Spotify frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend is a Next.js App Router application. The Node.js/Express service in `../backend` remains the owner of API routes, MongoDB access, uploads, Clerk token verification, and Socket.IO chat.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Use Node.js 20.9 or later. From the repository root, use one terminal for Express and another for Next.js. Configure the backend's MongoDB, Cloudinary, and Clerk values, and set the frontend Clerk publishable key if auth is enabled.
 
-## Expanding the ESLint configuration
+Backend terminal:
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+cp backend/.env.example backend/.env
+cd backend && npm install && npm run dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+Frontend terminal:
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+```bash
+cp frontend/.env.example frontend/.env.local
+cd frontend && npm ci && npm run dev
 ```
+
+The frontend defaults to the local Express service on port 5000. Keep the Clerk secret, Cloudinary secret, and Mongo connection string on the Express service. The UI renders without Clerk configuration, but sign-in, admin authorization, and authenticated chat require the public Clerk key and matching backend configuration.
+
+For a local production build, run `npm run build` and then `npm start`; the build also copies public files and Next static assets into the standalone output, and the start script serves that generated server.
+
+## Docker Compose
+
+Use Docker Compose 2.24 or later. Copy the root `.env.example` to `.env` and set the browser-facing API and socket URLs, public Clerk publishable key, and exact frontend `CLIENT_URL`. Copy `backend/.env.example` to `backend/.env` and set the existing private backend credentials required for Clerk auth and Cloudinary uploads. The backend env file is optional for starting the local stack, but those authenticated/upload features need their values. Then run:
+
+```bash
+docker compose up --build
+```
+
+Compose builds a separate standalone Next.js frontend on port 3000 and Express backend on port 5000. `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SOCKET_URL`, and `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` are public build-time frontend values. Compose reads `CLIENT_URL` from the root `.env` and passes it to both Express and Socket.IO so remote origins can be allowed.
+
+## Routes
+
+The Next.js App Router serves `/`, `/chat`, `/albums/[albumId]`, `/admin`, `/authcallback`, and `/sso-callback`. Interactive music and chat features remain client components backed by the existing Zustand stores and Express APIs.
