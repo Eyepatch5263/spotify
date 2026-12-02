@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Providers from "./providers";
 import "./globals.css";
+import "./design-system.css";
 
 export const metadata: Metadata = {
-  title: "Spotify — shared listening room",
-  description: "A shared listening room for music, friends, and discovery.",
+  title: "Soundroom — shared listening",
+  description: "A considered listening space for music, conversation, and a growing collection.",
   icons: {
-    icon: "/spotify.png",
+    icon: "/soundroom.svg",
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" data-theme="dark">
       <body>
         <Providers>{children}</Providers>
       </body>

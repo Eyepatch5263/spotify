@@ -21,36 +21,32 @@ const SectionGrid = ({ title, songs, isLoading }: SectionGridProps) => {
   const visibleSongs = showAll ? songs : songs.slice(0, 5);
 
   return (
-    <section>
+    <section className="shelf-section">
       <div className="section-heading">
         <div>
-          <p className="eyebrow mb-1">KEEP THE MOMENT GOING</p>
+          <p className="section-kicker">A listening shelf</p>
           <h2>{title}</h2>
         </div>
-        {songs.length > 5 && <button type="button" onClick={() => setShowAll((value) => !value)} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-zinc-500 transition hover:bg-white/[0.04] hover:text-white" aria-expanded={showAll}>
-          {showAll ? "Show less" : "Browse all"} <ArrowRight className={`size-3.5 transition-transform ${showAll ? "rotate-180" : ""}`} />
+        {songs.length > 5 && <button type="button" onClick={() => setShowAll((value) => !value)} className="browse-toggle" aria-expanded={showAll}>
+          {showAll ? "Show less" : "Browse all"} <ArrowRight className={`size-4 transition-transform ${showAll ? "rotate-180" : ""}`} aria-hidden="true" />
         </button>}
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <ol className="music-shelf" aria-label={`${title} tracks`}>
         {visibleSongs.map((song, index) => (
-          <motion.article
+          <motion.li
             key={song._id}
-            className="music-card group p-2.5 sm:p-3"
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            className="shelf-track"
+            initial={reduceMotion ? false : { opacity: 0, y: 7 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: index * 0.035 }}
+            transition={{ duration: 0.2, delay: Math.min(index * 0.025, 0.15) }}
           >
-            <div className="relative mb-3">
-              <div className="music-card-art shadow-lg shadow-black/20">
-                <img src={song.imageUrl} alt={`${song.title} album artwork`} loading="lazy" />
-              </div>
-              <PlayButton song={song} />
-            </div>
-            <p className="truncate px-0.5 text-xs font-bold text-zinc-100 sm:text-sm">{song.title}</p>
-            <p className="mt-1 truncate px-0.5 text-[11px] text-zinc-500">{song.artist}</p>
-          </motion.article>
+            <span className="shelf-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <img className="shelf-cover" src={song.imageUrl} alt="" loading="lazy" />
+            <span className="shelf-track-meta"><strong>{song.title}</strong><small>{song.artist}</small></span>
+            <PlayButton song={song} placement="inline" />
+          </motion.li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 };

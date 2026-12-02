@@ -5,7 +5,7 @@ import { usePlayerStore } from "@/stores/usePlayerStore";
 import { Song } from "@/types";
 import { Pause, Play } from "lucide-react";
 
-export const PlayButton = ({ song }: { song: Song }) => {
+export const PlayButton = ({ song, placement = "overlay" }: { song: Song; placement?: "overlay" | "inline" }) => {
   const { currentSong, isPlaying, setCurrentSong, togglePlay } = usePlayerStore();
   const isCurrentSong = currentSong?._id === song._id;
 
@@ -20,7 +20,7 @@ export const PlayButton = ({ song }: { song: Song }) => {
       aria-label={`${isCurrentSong && isPlaying ? "Pause" : "Play"} ${song.title}`}
       title={`${isCurrentSong && isPlaying ? "Pause" : "Play"} ${song.title}`}
       onClick={handlePlay}
-      className={`play-fab absolute bottom-2 right-2 z-[2] size-10 translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 ${isCurrentSong ? "translate-y-0 opacity-100" : ""}`}
+      className={`play-fab ${placement === "inline" ? "play-fab-inline" : "play-fab-overlay"} ${isCurrentSong ? "is-current" : ""}`}
     >
       {isCurrentSong && isPlaying ? <Pause className="size-4" fill="currentColor" /> : <Play className="ml-0.5 size-4" fill="currentColor" />}
     </Button>

@@ -29,13 +29,13 @@ const AdminPage = () => {
 
   if (!isAdmin) {
     return (
-      <div className="admin-surface grid min-h-screen place-items-center px-5">
-        <div className="soft-panel max-w-md p-8 text-center">
+      <div className="admin-surface admin-access-denied">
+        <div className="soft-panel access-panel">
           <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-rose-400/10 text-rose-300"><Music2 className="size-6" /></div>
-          <p className="eyebrow mt-5 text-rose-300">RESTRICTED ROOM</p>
-          <h1 className="mt-2 text-2xl font-extrabold text-white">Admin access only</h1>
+          <p className="section-kicker mt-5 text-rose-300">Restricted area</p>
+          <h1 className="mt-2 text-2xl font-bold text-white">Admin access only</h1>
           <p className="mt-2 text-sm leading-relaxed text-zinc-500">Your account doesn’t have catalog permissions. Head back to the listening room.</p>
-          <Button asChild className="mt-6 rounded-full bg-emerald-300 text-[#08120b] hover:bg-emerald-200"><Link href="/">Back to listening <ArrowUpRight className="ml-2 size-4" /></Link></Button>
+          <Button asChild className="admin-primary-action mt-6"><Link href="/">Back to listening <ArrowUpRight className="ml-2 size-4" /></Link></Button>
         </div>
       </div>
     );
@@ -43,17 +43,17 @@ const AdminPage = () => {
 
   return (
     <main className="admin-surface">
-      <div className="mx-auto max-w-[1500px]">
+      <div className="admin-layout">
         <Header />
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-          <div><p className="eyebrow">CURATE THE CATALOG</p><h2 className="mt-2 text-3xl font-extrabold tracking-[-.055em] text-white sm:text-4xl">Your music, in one place.</h2><p className="mt-2 max-w-xl text-sm text-zinc-500">Keep the library tidy and make the next great listen easy to find.</p></div>
-          <div className="hidden items-center gap-2 rounded-full border border-white/[0.07] bg-white/[0.03] px-3 py-2 text-[11px] text-zinc-500 sm:flex"><span className="size-1.5 rounded-full bg-emerald-300" />Changes update the live catalog</div>
+        <div className="admin-intro">
+          <div><p className="section-kicker">Catalog desk <span aria-hidden="true">/</span> Manage</p><h2 className="display-heading">Keep the collection in tune.</h2><p>Maintain the records, artwork, and track details that shape the listening library.</p></div>
+          <div className="admin-live-note"><span />Changes update the live catalog</div>
         </div>
         <DashboardStats />
-        <Tabs defaultValue="songs" className="space-y-5">
-          <TabsList className="h-auto gap-1 rounded-full border border-white/[0.07] bg-[#101411] p-1">
-            <TabsTrigger value="songs" className="rounded-full px-4 py-2 text-xs data-[state=active]:bg-emerald-300 data-[state=active]:text-[#08120b]"><Music2 className="mr-2 size-4" />Tracks</TabsTrigger>
-            <TabsTrigger value="albums" className="rounded-full px-4 py-2 text-xs data-[state=active]:bg-emerald-300 data-[state=active]:text-[#08120b]"><Album className="mr-2 size-4" />Albums</TabsTrigger>
+        <Tabs defaultValue="songs" className="admin-tabs-wrap">
+          <TabsList className="admin-tabs">
+            <TabsTrigger value="songs" className="admin-tab"><Music2 className="size-4" />Tracks</TabsTrigger>
+            <TabsTrigger value="albums" className="admin-tab"><Album className="size-4" />Albums</TabsTrigger>
           </TabsList>
           <TabsContent value="songs" className="mt-0"><SongsTabContent /></TabsContent>
           <TabsContent value="albums" className="mt-0"><AlbumTabContent /></TabsContent>

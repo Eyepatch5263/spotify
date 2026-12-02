@@ -1,7 +1,4 @@
 "use client";
-
-import Topbar from "@/components/Topbar";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAppAuth } from "@/providers/AuthProvider";
 import { useMusicStore } from "@/stores/useMusicStore";
 import { usePlayerStore } from "@/stores/usePlayerStore";
@@ -35,25 +32,20 @@ const Homepage = () => {
   const greetingName = user?.firstName ? `, ${user.firstName}` : "";
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <Topbar />
-      <ScrollArea className="surface-scroll">
-        <div className="relative z-[1] p-4 sm:p-7">
-          <div className="mb-5 mt-1 flex flex-wrap items-end justify-between gap-3 sm:mb-7">
-            <div>
-              <p className="eyebrow">A GOOD DAY FOR GOOD MUSIC</p>
-              <h1 className="mt-2 text-2xl font-extrabold tracking-[-.055em] text-white sm:text-4xl">Find your next repeat<span className="text-emerald-300">{greetingName}</span>.</h1>
-            </div>
-            <p className="hidden max-w-[240px] text-right text-xs leading-relaxed text-zinc-500 sm:block">Fresh picks up front. Your people just a message away.</p>
-          </div>
-
-          <FeaturedSection />
-          <div className="space-y-8 pb-8">
-            <SectionGrid title="Made for you" songs={madeForYouSong} isLoading={isLoading && madeForYouSong.length === 0} />
-            <SectionGrid title="Trending right now" songs={trendingSong} isLoading={isLoading && trendingSong.length === 0} />
-          </div>
+    <div className="page-content home-page">
+      <section className="welcome-row">
+        <div>
+          <p className="section-kicker">The listening index <span aria-hidden="true">/</span> New rotation</p>
+          <h1 className="display-heading">Find your next repeat<span>{greetingName}</span>.</h1>
         </div>
-      </ScrollArea>
+        <p className="welcome-note">A fresh set of sounds, gathered for a good stretch of listening. Stay awhile.</p>
+      </section>
+
+      <FeaturedSection />
+      <div className="home-shelves">
+        <SectionGrid title="Made for you" songs={madeForYouSong} isLoading={isLoading && madeForYouSong.length === 0} />
+        <SectionGrid title="Trending right now" songs={trendingSong} isLoading={isLoading && trendingSong.length === 0} />
+      </div>
     </div>
   );
 };

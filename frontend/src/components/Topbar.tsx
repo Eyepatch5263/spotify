@@ -1,41 +1,103 @@
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Sparkles } from "lucide-react";
+import { AudioLines, Library, MessageCircle, Music2 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useAuthStore } from "@/stores/useAuthStore";
+import { useMusicStore } from "@/stores/useMusicStore";
 import { useAppAuth, AppAccountButton } from "@/providers/AuthProvider";
 import SignInOauthButton from "./SignInOauthButton";
+import ThemeToggle from "./ThemeToggle";
 
-const Topbar = () => {
+export default function Topbar() {
   const pathname = usePathname();
   const { isAdmin } = useAuthStore();
   const { enabled, isLoaded, user } = useAppAuth();
-  const label = pathname === "/chat" ? "THE SOCIAL SIDE OF SOUND" : pathname?.startsWith("/albums/") ? "FROM YOUR LIBRARY" : "YOUR LISTENING ROOM";
+  const { albums, isLoading, fetchAlbums } = useMusicStore();
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const inAlbum = pathname?.startsWith("/albums/") ?? false;
+
+  useEffect(() => {
+    void fetchAlbums();
+  }, [fetchAlbums]);
+
+  useEffect(() => {
+    setLibraryOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!libraryOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLibraryOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [libraryOpen]);
 
   return (
-    <header className="relative z-10 flex min-h-[74px] items-center justify-between gap-4 border-b border-white/[0.06] px-4 py-3 sm:px-7">
-      <div className="min-w-0">
-        <div className="eyebrow mb-1 flex items-center gap-2">
-          <Sparkles className="size-3.5" aria-hidden="true" />
-          {label}
-        </div>
-        <p className="truncate text-sm font-medium text-zinc-300">
-          {user?.firstName ? `Good to have you here, ${user.firstName}` : "Music, friends, and everything in between"}
-        </p>
-      </div>
-      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        {isAdmin && (
-          <Link href="/admin" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3 text-xs font-semibold text-zinc-300 transition hover:border-emerald-300/30 hover:text-white sm:px-4 sm:text-sm">
-            <LayoutDashboard className="size-4" />
-            <span className="hidden sm:inline">Studio</span>
+    <header className="app-header">
+      <div className="header-inner">
+        <Link href="/" className="brand-link" aria-label="Soundroom home">
+          <span className="brand-mark" aria-hidden="true"><AudioLines /></span>
+          <span className="brand-name">Soundroom</span>
+        </Link>
+
+        <nav className="primary-nav" aria-label="Main navigation">
+          <Link href="/" className="nav-link" data-active={pathname === "/"} aria-current={pathname === "/" ? "page" : undefined}>
+            <Music2 aria-hidden="true" /><span>Listen</span>
           </Link>
-        )}
-        {enabled && isLoaded && !user && <SignInOauthButton />}
-        {enabled && user && <AppAccountButton />}
+          <button
+            type="button"
+            className="nav-link"
+            data-active={libraryOpen || inAlbum}
+            aria-expanded={libraryOpen}
+            aria-controls="library-panel"
+            onClick={() => setLibraryOpen((open) => !open)}
+          >
+            <Library aria-hidden="true" /><span>Collection</span>
+          </button>
+          {enabled && user && (
+            <Link href="/chat" className="nav-link" data-active={pathname === "/chat"} aria-current={pathname === "/chat" ? "page" : undefined}>
+              <MessageCircle aria-hidden="true" /><span>Conversations</span>
+            </Link>
+          )}
+        </nav>
+
+        <div className="header-actions">
+          {isAdmin && <Link href="/admin" className="admin-shortcut">Studio</Link>}
+          <ThemeToggle />
+          {enabled && isLoaded && !user && <SignInOauthButton />}
+          {enabled && user && <AppAccountButton />}
+        </div>
       </div>
+
+      {libraryOpen && (
+        <>
+          <button className="library-dismiss" type="button" aria-label="Close collection menu" onClick={() => setLibraryOpen(false)} />
+          <section className="library-popover" id="library-panel" aria-label="Your album collection">
+            <div className="library-popover-heading">
+              <div>
+                <span className="section-kicker">Your collection</span>
+                <h2>Albums</h2>
+              </div>
+              <span className="collection-count">{albums.length.toString().padStart(2, "0")}</span>
+            </div>
+            <div className="library-list">
+              {isLoading && albums.length === 0 ? (
+                <div className="library-empty">Loading your albums…</div>
+              ) : albums.length ? albums.map((album) => (
+                <Link href={`/albums/${album._id}`} key={album._id} className="library-item" onClick={() => setLibraryOpen(false)}>
+                  <img src={album.imageUrl} alt={`${album.title} cover`} />
+                  <span><strong>{album.title}</strong><small>{album.artist}</small></span>
+                  <span className="library-item-arrow" aria-hidden="true">↗</span>
+                </Link>
+              )) : (
+                <div className="library-empty">Albums you add will appear here.</div>
+              )}
+            </div>
+          </section>
+        </>
+      )}
     </header>
   );
-};
-
-export default Topbar;
+}

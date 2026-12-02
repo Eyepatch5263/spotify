@@ -20,8 +20,8 @@ const MessageInput = () => {
   };
 
   return (
-    <div className="border-t border-white/[0.06] p-3 sm:p-4">
-      <div className="flex items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-1.5 pl-3 focus-within:border-emerald-300/30">
+    <div className="message-composer">
+      <div className="composer-control">
         <Input
           aria-label="Write a message"
           placeholder="Say something…"
