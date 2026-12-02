@@ -1,16 +1,12 @@
-const mongoose = require('mongoose');
+const mongoose = require('mongoose')
 
-const connectDB=async()=>{
-    try {
-        const connectDB = await mongoose.connect(process.env.MONGO_DB_URI, {
-            authSource: "admin"
-        })
-        console.log(process.env.MONGO_DB_URI)
-        console.log(`MongoDB connected: ${connectDB.connection.host}`)
-    } catch (error) {
-        console.error(error.message)
-        process.exit(1)
-    }
+const connectDB = async () => {
+    const uri = process.env.MONGO_DB_URI
+    if (!uri) throw new Error('MONGO_DB_URI is not configured')
+
+    const connection = await mongoose.connect(uri, { authSource: 'admin' })
+    console.log(`MongoDB connected: ${connection.connection.host}`)
+    return connection
 }
 
-module.exports = connectDB;
+module.exports = connectDB

@@ -14,17 +14,17 @@ import { MessageCircle, Radio } from "lucide-react";
 const formatTime = (date: string) => new Date(date).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 
 const ChatPage = () => {
-  const { user } = useAppAuth();
+  const { user, sessionReady } = useAppAuth();
   const { messages, selectedUser, fetchUsers, fetchMessages, isLoading, error } = useChatStore();
   const lastMessageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (user) void fetchUsers();
-  }, [fetchUsers, user]);
+    if (user && sessionReady) void fetchUsers();
+  }, [fetchUsers, sessionReady, user]);
 
   useEffect(() => {
-    if (selectedUser) void fetchMessages(selectedUser.clerkId);
-  }, [fetchMessages, selectedUser]);
+    if (selectedUser && sessionReady) void fetchMessages(selectedUser.clerkId);
+  }, [fetchMessages, selectedUser, sessionReady]);
 
   useEffect(() => {
     lastMessageRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });

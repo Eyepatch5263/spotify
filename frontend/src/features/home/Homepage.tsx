@@ -5,14 +5,12 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAppAuth } from "@/providers/AuthProvider";
 import { useMusicStore } from "@/stores/useMusicStore";
 import { usePlayerStore } from "@/stores/usePlayerStore";
-import { axiosInstance } from "@/lib/axios";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import FeaturedSection from "./components/FeaturedSection";
 import SectionGrid from "./components/SectionGrid";
 
 const Homepage = () => {
   const { user } = useAppAuth();
-  const syncedUserId = useRef<string | null>(null);
   const {
     fetchMadeForYou,
     fetchTrendingSong,
@@ -27,17 +25,6 @@ const Homepage = () => {
   useEffect(() => {
     void Promise.all([fetchMadeForYou(), fetchTrendingSong(), fecthFeaturedSong()]);
   }, [fecthFeaturedSong, fetchMadeForYou, fetchTrendingSong]);
-
-  useEffect(() => {
-    if (!user || syncedUserId.current === user.id) return;
-    syncedUserId.current = user.id;
-    void axiosInstance.post("/auth/callback", {
-      id: user.id,
-      firstName: user.firstName,
-      lastName: user.lastName,
-      imageUrl: user.imageUrl,
-    }).catch((error: unknown) => console.error("Unable to sync listener profile", error));
-  }, [user]);
 
   useEffect(() => {
     const queue = [...featuredSong, ...madeForYouSong, ...trendingSong];

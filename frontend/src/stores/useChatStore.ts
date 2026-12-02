@@ -15,15 +15,14 @@ interface ChatStore {
   userActivities: Map<string, string>;
   messages: Message[];
   selectedUser: User | null;
-  initSocket: (userId: string) => void;
+  initSocket: (userId: string, token: string) => void;
   disconnectSocket: () => void;
   sendMessage: (receiverId: string, senderId: string, content: string) => void;
   fetchMessages: (userId: string) => Promise<void>;
   setSelectedUser: (user: User) => void;
 }
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
-const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || apiUrl.replace(/\/api\/?$/, "");
+const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:5000";
 const socket = io(socketUrl.replace(/\/$/, ""), {
   autoConnect: false,
   withCredentials: true,
@@ -50,9 +49,9 @@ export const useChatStore = create<ChatStore>((set, get) => ({
       set({ isLoading: false });
     }
   },
-  initSocket: (userId: string) => {
+  initSocket: (userId: string, token: string) => {
     if (get().isConnected) return;
-    socket.auth = { userId };
+    socket.auth = { userId, token };
     socket.connect();
     socket.emit("user_connected", userId);
     socket.on("users_online", (users: string[]) => set({ onlineUsers: new Set(users) }));

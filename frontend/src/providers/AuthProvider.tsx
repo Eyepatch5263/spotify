@@ -7,7 +7,7 @@ import {
   useSignIn,
   useUser,
 } from "@clerk/nextjs";
-import { createContext, useContext, useEffect, useMemo } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { axiosInstance } from "@/lib/axios";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useChatStore } from "@/stores/useChatStore";
@@ -23,6 +23,7 @@ type AppUser = {
 type AppAuthState = {
   enabled: boolean;
   isLoaded: boolean;
+  sessionReady: boolean;
   user: AppUser | null;
   signInWithGoogle: () => void;
 };
@@ -30,6 +31,7 @@ type AppAuthState = {
 const unconfiguredAuth: AppAuthState = {
   enabled: false,
   isLoaded: true,
+  sessionReady: true,
   user: null,
   signInWithGoogle: () => undefined,
 };
@@ -40,6 +42,7 @@ function ClerkBridge({ children }: Readonly<{ children: React.ReactNode }>) {
   const { getToken, userId, isLoaded } = useAuth();
   const { user } = useUser();
   const { signIn } = useSignIn();
+  const [sessionReady, setSessionReady] = useState(false);
   const checkAdminStatus = useAuthStore((state) => state.checkAdminStatus);
   const initSocket = useChatStore((state) => state.initSocket);
   const disconnectSocket = useChatStore((state) => state.disconnectSocket);
@@ -48,20 +51,46 @@ function ClerkBridge({ children }: Readonly<{ children: React.ReactNode }>) {
     let cancelled = false;
 
     const syncSession = async () => {
-      if (!isLoaded) return;
+      if (!isLoaded) {
+        setSessionReady(false);
+        return;
+      }
       if (!userId) {
+        setSessionReady(true);
         delete axiosInstance.defaults.headers.common.Authorization;
         disconnectSocket();
         return;
       }
+      setSessionReady(false);
 
       try {
         const token = await getToken();
         if (cancelled) return;
         if (token) {
-          axiosInstance.defaults.headers.common.Authorization = `Bearer ${token}`;
+          const authorization = `Bearer ${token}`;
+          axiosInstance.defaults.headers.common.Authorization = authorization;
+          const syncProfile = async () => {
+            for (let attempt = 0; attempt < 3; attempt += 1) {
+              if (cancelled) return;
+              try {
+                await axiosInstance.post("/auth/callback", {}, {
+                  headers: { Authorization: authorization },
+                });
+                return;
+              } catch (profileError: unknown) {
+                if (attempt === 2) {
+                  console.error("Unable to sync listener profile", profileError);
+                } else {
+                  await new Promise((resolve) => setTimeout(resolve, 500 * (attempt + 1)));
+                }
+              }
+            }
+          };
+          await syncProfile();
+          if (cancelled) return;
+          setSessionReady(true);
           await checkAdminStatus();
-          if (!cancelled) initSocket(userId);
+          if (!cancelled) initSocket(userId, token);
         }
       } catch (error: unknown) {
         console.error("Unable to initialize the authenticated session", error);
@@ -78,6 +107,7 @@ function ClerkBridge({ children }: Readonly<{ children: React.ReactNode }>) {
   const value = useMemo<AppAuthState>(() => ({
     enabled: true,
     isLoaded,
+    sessionReady,
     user: user ? {
       id: user.id,
       firstName: user.firstName,
@@ -95,7 +125,7 @@ function ClerkBridge({ children }: Readonly<{ children: React.ReactNode }>) {
         if (error) console.error("Unable to start Google sign-in", error);
       });
     },
-  }), [isLoaded, signIn, user]);
+  }), [isLoaded, sessionReady, signIn, user]);
 
   return <AppAuthContext.Provider value={value}>{children}</AppAuthContext.Provider>;
 }

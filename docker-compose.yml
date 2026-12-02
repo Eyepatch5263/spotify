@@ -6,11 +6,10 @@ services:
     ports:
       - "5000:5000"
     environment:
-      MONGO_DB_URI: mongodb://root:example@mongo:27017/Spotify?authSource=admin
+      PORT: 5000
+      MONGO_DB_URI: ${MONGO_DB_URI:-mongodb://root:example@mongo:27017/Spotify?authSource=admin}
       CLIENT_URL: ${CLIENT_URL:-http://localhost:3000}
-    env_file:
-      - path: ./backend/.env
-        required: false
+      CLERK_SECRET_KEY: "${CLERK_SECRET_KEY:?Set CLERK_SECRET_KEY in the root .env file}"
     networks:
       - custom-network
     depends_on:
@@ -21,15 +20,22 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000/api}
         NEXT_PUBLIC_SOCKET_URL: ${NEXT_PUBLIC_SOCKET_URL:-http://localhost:5000}
-        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:-}
+        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:?Set NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY in the root .env file}"
     environment:
       PORT: 3000
+      MONGO_DB_URI: ${MONGO_DB_URI:-mongodb://root:example@mongo:27017/Spotify?authSource=admin}
+      CLERK_SECRET_KEY: "${CLERK_SECRET_KEY:?Set CLERK_SECRET_KEY in the root .env file}"
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:3000}
     networks:
       - custom-network
     depends_on:
       - spotify-backend
+      - mongo
     ports:
       - "3000:3000"
 
