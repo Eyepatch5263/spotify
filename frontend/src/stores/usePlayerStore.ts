@@ -7,6 +7,9 @@ interface PlayerStore {
   queue: Song[];
   isPlaying: boolean;
   currentIndex: number;
+  isNowPlayingOpen: boolean;
+  closeNowPlaying: () => void;
+  openNowPlaying: () => void;
   intializeQueue: (songs: Song[]) => void;
   playAlbum: (songs: Song[], startIndex: number) => void;
   setCurrentSong: (song: Song | null) => void;
@@ -28,6 +31,9 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
   queue: [],
   isPlaying: false,
   currentIndex: -1,
+  isNowPlayingOpen: false,
+  closeNowPlaying: () => set({ isNowPlayingOpen: false }),
+  openNowPlaying: () => set({ isNowPlayingOpen: true }),
   intializeQueue: (songs: Song[]) => {
     set({
       queue: songs,
@@ -39,13 +45,13 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
     if (songs.length === 0) return;
     const song = songs[startIndex];
     updateListeningActivity(`Playing ${song.title} by ${song.artist}`);
-    set({ queue: songs, currentSong: song, currentIndex: startIndex, isPlaying: true });
+    set({ queue: songs, currentSong: song, currentIndex: startIndex, isPlaying: true, isNowPlayingOpen: true });
   },
   setCurrentSong: (song: Song | null) => {
     if (!song) return;
     updateListeningActivity(`Playing ${song.title} by ${song.artist}`);
     const songIndex = get().queue.findIndex((item) => item._id === song._id);
-    set({ currentSong: song, currentIndex: songIndex !== -1 ? songIndex : get().currentIndex, isPlaying: true });
+    set({ currentSong: song, currentIndex: songIndex !== -1 ? songIndex : get().currentIndex, isPlaying: true, isNowPlayingOpen: true });
   },
   togglePlay: () => {
     const willStartPlaying = !get().isPlaying;
@@ -58,7 +64,7 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
     if (nextIndex < get().queue.length) {
       const nextSong = get().queue[nextIndex];
       updateListeningActivity(`Playing ${nextSong.title} by ${nextSong.artist}`);
-      set({ currentSong: nextSong, currentIndex: nextIndex, isPlaying: true });
+      set({ currentSong: nextSong, currentIndex: nextIndex, isPlaying: true, isNowPlayingOpen: true });
       return;
     }
     set({ isPlaying: false });
@@ -69,7 +75,7 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
     if (previousIndex >= 0) {
       const previousSong = get().queue[previousIndex];
       updateListeningActivity(`Playing ${previousSong.title} by ${previousSong.artist}`);
-      set({ currentSong: previousSong, currentIndex: previousIndex, isPlaying: true });
+      set({ currentSong: previousSong, currentIndex: previousIndex, isPlaying: true, isNowPlayingOpen: true });
       return;
     }
     set({ isPlaying: false });
