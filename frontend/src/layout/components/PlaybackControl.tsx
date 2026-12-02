@@ -12,7 +12,7 @@ const formatTime = (seconds: number) => {
 };
 
 const PlaybackControl = () => {
-  const { currentSong, isPlaying, togglePlay, playNextSong, playPreviousSong } = usePlayerStore();
+  const { currentSong, isPlaying, togglePlay, playNextSong, playPreviousSong, openNowPlaying } = usePlayerStore();
   const [volume, setVolume] = useState(72);
   const [volumeOpen, setVolumeOpen] = useState(false);
   const [duration, setDuration] = useState(0);
@@ -50,13 +50,13 @@ const PlaybackControl = () => {
 
   return (
     <footer className="player-bar" aria-label="Music player">
-      <div className="player-identity">
-        {currentSong ? <img src={currentSong.imageUrl} alt={`${currentSong.title} cover`} /> : <div className="player-placeholder"><Volume2 aria-hidden="true" /></div>}
-        <div className="player-track-meta">
+      <button type="button" className="player-identity" onClick={openNowPlaying} aria-label={currentSong ? `Open now playing: ${currentSong.title} by ${currentSong.artist}` : "Open now playing"}>
+        {currentSong ? <img src={currentSong.imageUrl} alt="" /> : <span className="player-placeholder"><Volume2 aria-hidden="true" /></span>}
+        <span className="player-track-meta">
           <strong>{currentSong?.title ?? "Nothing playing"}</strong>
           <small>{currentSong?.artist ?? "Choose a track to begin"}</small>
-        </div>
-      </div>
+        </span>
+      </button>
 
       <div className="player-center">
         <div className="player-controls">
