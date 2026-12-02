@@ -21,7 +21,7 @@ export async function connectDB() {
   if (!uri) throw new Error("MONGO_DB_URI is not configured");
 
   if (!cache.promise) {
-    cache.promise = mongoose.connect(uri, { authSource: "admin" });
+    cache.promise = mongoose.connect(uri);
   }
 
   try {

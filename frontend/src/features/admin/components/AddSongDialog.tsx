@@ -74,7 +74,7 @@ const AddSongDialog = () => {
     }
     return (
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-            <DialogTrigger>
+            <DialogTrigger asChild>
                 <Button className="bg-emerald-500 hover:bg-emerald-600 text-black">
                     <Plus className="h-4 w-4 items-center flex" />
                     Add Song
