@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Song } from "@/types";
-import { PlayButton } from "./PlayButton";
+import TrackRow from "./TrackRow";
 import FeaturedGridSkeleton from "@/components/skeletons/FeaturedSkeleton";
 import { useState } from "react";
 
@@ -11,20 +10,21 @@ type SectionGridProps = {
   title: string;
   songs: Song[];
   isLoading: boolean;
+  error?: string | null;
+  onRetry?: () => void;
 };
 
-const SectionGrid = ({ title, songs, isLoading }: SectionGridProps) => {
-  const reduceMotion = useReducedMotion();
+const SectionGrid = ({ title, songs, isLoading, error, onRetry }: SectionGridProps) => {
   const [showAll, setShowAll] = useState(false);
-  if (isLoading) return <FeaturedGridSkeleton />;
-  if (songs.length === 0) return null;
+  if (isLoading && songs.length === 0) return <section className="shelf-section" aria-busy="true"><FeaturedGridSkeleton /></section>;
+  if (songs.length === 0) return <section className="shelf-section shelf-empty" aria-label={title}><div className="section-heading"><div><p className="section-kicker">Listening shelf</p><h2>{title}</h2></div></div><p role={error ? "alert" : "status"}>{error ? "This shelf could not be loaded." : "No tracks in this shelf yet."}</p>{error && onRetry && <button className="browse-toggle" type="button" onClick={onRetry}>Try again</button>}</section>;
   const visibleSongs = showAll ? songs : songs.slice(0, 5);
 
   return (
     <section className="shelf-section">
       <div className="section-heading">
         <div>
-          <p className="section-kicker">A listening shelf</p>
+          <p className="section-kicker">Listening shelf</p>
           <h2>{title}</h2>
         </div>
         {songs.length > 5 && <button type="button" onClick={() => setShowAll((value) => !value)} className="browse-toggle" aria-expanded={showAll}>
@@ -32,20 +32,7 @@ const SectionGrid = ({ title, songs, isLoading }: SectionGridProps) => {
         </button>}
       </div>
       <ol className="music-shelf" aria-label={`${title} tracks`}>
-        {visibleSongs.map((song, index) => (
-          <motion.li
-            key={song._id}
-            className="shelf-track"
-            initial={reduceMotion ? false : { opacity: 0, y: 7 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2, delay: Math.min(index * 0.025, 0.15) }}
-          >
-            <span className="shelf-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            <img className="shelf-cover" src={song.imageUrl} alt="" loading="lazy" />
-            <span className="shelf-track-meta"><strong>{song.title}</strong><small>{song.artist}</small></span>
-            <PlayButton song={song} placement="inline" />
-          </motion.li>
-        ))}
+        {visibleSongs.map((song, index) => <TrackRow key={song._id} song={song} index={index} context="shelf" />)}
       </ol>
     </section>
   );

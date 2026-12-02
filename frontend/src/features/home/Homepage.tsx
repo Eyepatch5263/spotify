@@ -12,7 +12,7 @@ const Homepage = () => {
     fetchMadeForYou,
     fetchTrendingSong,
     fecthFeaturedSong,
-    isLoading,
+    madeForYouLoading, madeForYouError, trendingLoading, trendingError,
     trendingSong,
     featuredSong,
     madeForYouSong,
@@ -36,15 +36,15 @@ const Homepage = () => {
       <section className="welcome-row">
         <div>
           <p className="section-kicker">The listening index <span aria-hidden="true">/</span> New rotation</p>
-          <h1 className="display-heading">Find your next repeat<span>{greetingName}</span>.</h1>
+          <h1 className="display-heading">A little room for good music<span>{greetingName}</span>.</h1>
         </div>
-        <p className="welcome-note">A fresh set of sounds, gathered for a good stretch of listening. Stay awhile.</p>
+        <p className="welcome-note">Discover tracks from your catalog, then let the next one find you.</p>
       </section>
 
       <FeaturedSection />
       <div className="home-shelves">
-        <SectionGrid title="Made for you" songs={madeForYouSong} isLoading={isLoading && madeForYouSong.length === 0} />
-        <SectionGrid title="Trending right now" songs={trendingSong} isLoading={isLoading && trendingSong.length === 0} />
+        <SectionGrid title="Made for you" songs={madeForYouSong} isLoading={madeForYouLoading} error={madeForYouError} onRetry={fetchMadeForYou} />
+        <SectionGrid title="Trending right now" songs={trendingSong} isLoading={trendingLoading} error={trendingError} onRetry={fetchTrendingSong} />
       </div>
     </div>
   );

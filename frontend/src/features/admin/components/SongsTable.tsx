@@ -56,7 +56,7 @@ const SongsTable = () => {
                                     variant={"ghost"}
                                     size={"sm"}
                                     className='text-red-400 hover:text-red-300 hover:bg-red-400/10'
-                                    onClick={() => deleteSong(song._id)}
+                                    aria-label={`Remove ${song.title}`} onClick={() => { if (window.confirm(`Remove “${song.title}” from the catalog? This cannot be undone.`)) void deleteSong(song._id); }}
                                 >
                                     <Trash2 className='size-4' />
                                 </Button>

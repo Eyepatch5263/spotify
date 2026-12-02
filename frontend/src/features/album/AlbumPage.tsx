@@ -11,7 +11,7 @@ import { useEffect } from "react";
 const AlbumPage = () => {
   const params = useParams<{ albumId: string }>();
   const albumId = params?.albumId;
-  const { fetchAlbumById, currentAlbum, isLoading, error } = useMusicStore();
+  const { fetchAlbumById, currentAlbum, currentAlbumLoading, currentAlbumError } = useMusicStore();
   const { currentSong, isPlaying, playAlbum, togglePlay } = usePlayerStore();
   const songs = currentAlbum?.songs ?? [];
   const isThisAlbumPlaying = songs.some((song) => song._id === currentSong?._id);
@@ -27,14 +27,14 @@ const AlbumPage = () => {
   const formatDuration = (seconds: number) => `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
   const releaseDate = currentAlbum?.releaseYear || "";
 
-  if (isLoading && !currentAlbum) {
+  if (currentAlbumLoading && !currentAlbum) {
     return <div className="page-content album-page"><div className="skeleton-shimmer album-loading-cover" /><div className="skeleton-shimmer album-loading-line" /><div className="album-loading-rows">{Array.from({ length: 5 }).map((_, index) => <div key={index} className="skeleton-shimmer" />)}</div></div>;
   }
-  if (error || !currentAlbum) return <div className="page-content album-page"><p className="inline-error">This album could not be loaded.</p></div>;
+  if (currentAlbumError || !currentAlbum) return <div className="page-content album-page"><Link href="/" className="back-link"><ArrowLeft aria-hidden="true" /> Back to listening</Link><p role="alert" className="inline-error">{currentAlbumError || "This album could not be found."}</p></div>;
 
   return (
     <div className="page-content album-page">
-      <Link href="/" className="back-link"><ArrowLeft aria-hidden="true" /> Listening index</Link>
+      <Link href="/" className="back-link"><ArrowLeft aria-hidden="true" /> Back to albums</Link>
       <section className="album-overview">
         <div className="album-cover-stage">
           <img src={currentAlbum.imageUrl} alt={`${currentAlbum.title} cover`} />

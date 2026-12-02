@@ -23,9 +23,7 @@ export function ThemeProvider({ children }: Readonly<{ children: React.ReactNode
 
   useEffect(() => {
     const saved = window.localStorage.getItem("soundroom-theme");
-    const initialTheme: Theme = saved === "light" || saved === "dark"
-      ? saved
-      : window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    const initialTheme: Theme = saved === "light" ? "light" : "dark";
     setThemeState(initialTheme);
     applyTheme(initialTheme);
   }, []);

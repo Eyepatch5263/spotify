@@ -43,7 +43,7 @@ const AlbumsTable = () => {
                                 <Button
                                     variant='ghost'
                                     size='sm'
-                                    onClick={() => deleteAlbum(album._id)}
+                                    aria-label={`Remove ${album.title}`} onClick={() => { if (window.confirm(`Remove “${album.title}” and its associated tracks from the catalog? This cannot be undone.`)) void deleteAlbum(album._id); }}
                                     className='text-red-400 hover:text-red-300 hover:bg-red-400/10'
                                 >
                                     <Trash2 className='h-4 w-4' />

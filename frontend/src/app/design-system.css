@@ -1,41 +1,41 @@
-/* Soundroom's listening-first design system */
+/* Soundroom listening system: charcoal, botanical emerald, and warm ivory. */
 :root {
   color-scheme: dark;
-  --ink: #151a1f;
-  --surface: #1d2429;
-  --surface-raised: #252d32;
-  --surface-soft: #20282d;
-  --surface-tint: #293238;
-  --line: rgba(239, 235, 222, 0.12);
-  --line-strong: rgba(239, 235, 222, 0.2);
-  --text-primary: #f1eee6;
-  --text-secondary: #c8c7c0;
-  --text-muted: #969d9d;
-  --accent: #e59a75;
-  --accent-strong: #f1b08f;
-  --accent-contrast: #281a16;
-  --support: #91a8bf;
-  --focus: #f2b28e;
-  --background: 210 15% 10%;
-  --foreground: 45 24% 93%;
-  --card: 203 13% 15%;
-  --card-foreground: 45 24% 93%;
-  --popover: 203 13% 15%;
-  --popover-foreground: 45 24% 93%;
-  --primary: 19 68% 69%;
-  --primary-foreground: 19 25% 13%;
-  --secondary: 202 11% 21%;
-  --secondary-foreground: 45 24% 93%;
-  --muted: 202 11% 18%;
-  --muted-foreground: 195 5% 61%;
-  --accent-token: 202 11% 21%;
-  --accent-foreground: 45 24% 93%;
+  --ink: #101211;
+  --surface: #171b19;
+  --surface-raised: #1d2421;
+  --surface-soft: #202824;
+  --surface-tint: #252d29;
+  --line: rgba(230, 238, 232, .10);
+  --line-strong: rgba(230, 238, 232, .17);
+  --text-primary: #f3f3ed;
+  --text-secondary: #c2c8c2;
+  --text-muted: #929b94;
+  --accent: #79e0b0;
+  --accent-strong: #9aebc5;
+  --accent-contrast: #10251b;
+  --support: #b8c5b5;
+  --focus: #79e0b0;
+  --background: 140 5% 7%;
+  --foreground: 60 17% 94%;
+  --card: 150 10% 12%;
+  --card-foreground: 60 17% 94%;
+  --popover: 150 10% 12%;
+  --popover-foreground: 60 17% 94%;
+  --primary: 150 57% 68%;
+  --primary-foreground: 145 40% 10%;
+  --secondary: 145 9% 17%;
+  --secondary-foreground: 60 17% 94%;
+  --muted: 145 9% 17%;
+  --muted-foreground: 138 7% 61%;
+  --accent-token: 145 9% 17%;
+  --accent-foreground: 60 17% 94%;
   --destructive: 0 64% 56%;
   --destructive-foreground: 0 0% 98%;
-  --border: 198 9% 23%;
-  --input: 198 9% 23%;
-  --ring: 19 68% 69%;
-  --radius: 1rem;
+  --border: 140 9% 23%;
+  --input: 140 9% 23%;
+  --ring: 150 57% 68%;
+  --radius: .65rem;
   --font-display: Georgia, "Times New Roman", serif;
   --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -43,42 +43,41 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --ink: #efede5;
-  --surface: #f7f5ee;
-  --surface-raised: #fffdf7;
-  --surface-soft: #f0eee5;
-  --surface-tint: #e7e4d9;
-  --line: rgba(38, 45, 48, 0.14);
-  --line-strong: rgba(38, 45, 48, 0.23);
-  --text-primary: #252b2d;
-  --text-secondary: #515b5d;
-  --text-muted: #727b7b;
-  --accent: #b84e36;
-  --accent-strong: #9d3e2c;
-  --accent-contrast: #fff8f1;
-  --support: #526a86;
-  --focus: #a7442f;
-  --background: 48 20% 92%;
-  --foreground: 196 9% 16%;
-  --card: 48 33% 98%;
-  --card-foreground: 196 9% 16%;
-  --popover: 48 33% 98%;
-  --popover-foreground: 196 9% 16%;
-  --primary: 12 54% 47%;
-  --primary-foreground: 48 50% 98%;
-  --secondary: 48 18% 88%;
-  --secondary-foreground: 196 9% 16%;
-  --muted: 48 18% 88%;
-  --muted-foreground: 193 5% 42%;
-  --accent-token: 48 18% 88%;
-  --accent-foreground: 196 9% 16%;
+  --ink: #f4f2ea;
+  --surface: #faf9f4;
+  --surface-raised: #fffefa;
+  --surface-soft: #eeede4;
+  --surface-tint: #e6e7dc;
+  --line: rgba(30, 44, 35, .12);
+  --line-strong: rgba(30, 44, 35, .20);
+  --text-primary: #202722;
+  --text-secondary: #465249;
+  --text-muted: #68736b;
+  --accent: #237b55;
+  --accent-strong: #185f40;
+  --accent-contrast: #fbfff9;
+  --support: #5e6d5d;
+  --focus: #237b55;
+  --background: 48 26% 94%;
+  --foreground: 140 10% 15%;
+  --card: 48 100% 99%;
+  --card-foreground: 140 10% 15%;
+  --popover: 48 100% 99%;
+  --popover-foreground: 140 10% 15%;
+  --primary: 150 55% 31%;
+  --primary-foreground: 48 100% 99%;
+  --secondary: 48 20% 90%;
+  --secondary-foreground: 140 10% 15%;
+  --muted: 48 20% 90%;
+  --muted-foreground: 140 6% 39%;
+  --accent-token: 48 20% 90%;
+  --accent-foreground: 140 10% 15%;
   --destructive: 0 64% 46%;
   --destructive-foreground: 0 0% 98%;
-  --border: 194 10% 79%;
-  --input: 194 10% 79%;
-  --ring: 12 54% 47%;
+  --border: 110 8% 79%;
+  --input: 110 8% 79%;
+  --ring: 150 55% 31%;
 }
-
 *,
 *::before,
 *::after {
@@ -2431,78 +2430,7 @@ textarea:focus-visible,
   }
 }
 
-/* Soundroom redesign: midnight listening room with sea-glass as its single signal. */
-:root {
-  --ink: #091115;
-  --surface: #101b20;
-  --surface-raised: #152329;
-  --surface-soft: #192a30;
-  --surface-tint: #20343a;
-  --line: rgba(220, 245, 241, 0.10);
-  --line-strong: rgba(220, 245, 241, 0.18);
-  --text-primary: #f1f8f6;
-  --text-secondary: #c1d2d0;
-  --text-muted: #91a7a7;
-  --accent: #72dfcf;
-  --accent-strong: #9af0e1;
-  --accent-contrast: #08201e;
-  --support: #8bb7c1;
-  --focus: #72dfcf;
-  --background: 198 34% 7%;
-  --foreground: 165 31% 96%;
-  --card: 195 34% 11%;
-  --card-foreground: 165 31% 96%;
-  --popover: 195 34% 11%;
-  --popover-foreground: 165 31% 96%;
-  --primary: 171 62% 66%;
-  --primary-foreground: 174 60% 8%;
-  --secondary: 194 27% 17%;
-  --secondary-foreground: 165 31% 96%;
-  --muted: 194 27% 17%;
-  --muted-foreground: 187 12% 62%;
-  --accent-token: 194 27% 19%;
-  --accent-foreground: 165 31% 96%;
-  --border: 190 20% 22%;
-  --input: 190 20% 22%;
-  --ring: 171 62% 66%;
-  --font-display: Georgia, "Times New Roman", serif;
-}
-
-:root[data-theme="light"] {
-  --ink: #f2f7f5;
-  --surface: #fbfdfc;
-  --surface-raised: #e8f1ef;
-  --surface-soft: #e1ece9;
-  --surface-tint: #d6e5e2;
-  --line: rgba(22, 54, 54, 0.12);
-  --line-strong: rgba(22, 54, 54, 0.2);
-  --text-primary: #122526;
-  --text-secondary: #395052;
-  --text-muted: #63797a;
-  --accent: #087f75;
-  --accent-strong: #06685f;
-  --accent-contrast: #f3fffc;
-  --support: #486d79;
-  --focus: #087f75;
-  --background: 160 26% 96%;
-  --foreground: 185 34% 12%;
-  --card: 160 33% 99%;
-  --card-foreground: 185 34% 12%;
-  --popover: 160 33% 99%;
-  --popover-foreground: 185 34% 12%;
-  --primary: 174 88% 27%;
-  --primary-foreground: 160 33% 99%;
-  --secondary: 163 25% 90%;
-  --secondary-foreground: 185 34% 12%;
-  --muted: 163 25% 90%;
-  --muted-foreground: 186 12% 37%;
-  --accent-token: 163 25% 90%;
-  --accent-foreground: 185 34% 12%;
-  --border: 169 16% 78%;
-  --input: 169 16% 78%;
-  --ring: 174 88% 27%;
-}
-
+/* Responsive shell and player refinements. */
 html, body { overflow-x: clip; }
 .app-shell {
   grid-template-rows: auto minmax(0, 1fr) auto;
@@ -2708,3 +2636,30 @@ html, body { overflow-x: clip; }
   text-align: left;
 }
 .player-identity:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+/* One media state, one desktop control surface. Expanded Now Playing controls are mobile-only. */
+:root[data-theme="dark"] .app-shell, .app-shell { background: var(--ink); color: var(--text-primary); }
+.now-playing { background: var(--ink); }
+.now-playing-artwork-wrap { box-shadow: 0 28px 90px rgba(0, 0, 0, .30); }
+.now-playing-mobile-controls { display: none; }
+.now-playing-ambient { background: color-mix(in srgb, var(--accent) 17%, transparent); }
+@media (min-width: 761px) {
+  .now-playing { min-height: calc(100vh - 190px); }
+  .now-playing-content { max-width: 1120px; }
+  .now-playing-timeline, .now-playing-transport { display: none; }
+  .now-playing-track-copy h1 { font-family: var(--font-display); }
+  .now-playing-artwork-wrap { border-radius: 8px; overflow: hidden; }
+}
+@media (max-width: 760px) {
+  .app-shell:has(.music-main.is-now-playing) .player-bar { display: none; }
+  .music-main.is-now-playing { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .now-playing { min-height: 100%; overflow-y: auto; }
+  .now-playing-mobile-controls { display: block; }
+  .now-playing-mobile-volume { display: grid; grid-template-columns: 54px 1fr; align-items: center; gap: 10px; margin-top: 24px; color: var(--text-muted); font-size: 12px; }
+  .now-playing-details { padding-bottom: 20px; }
+}
+.feature-hero.is-empty { min-height: 220px; grid-template-columns: minmax(0, 1fr); border: 0; border-left: 2px solid var(--line-strong); background: transparent; }
+.feature-hero.is-empty .feature-copy { padding: 12px 22px; }
+.feature-hero.is-empty .feature-title { font-size: clamp(30px, 3.2vw, 42px); }
+.feature-hero.is-empty .feature-art-wrap { display: none; }
+.featured-pick-list { margin: 0; padding: 0; list-style: none; }
