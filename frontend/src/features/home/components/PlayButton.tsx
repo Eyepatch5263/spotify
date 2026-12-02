@@ -19,6 +19,8 @@ export const PlayButton = ({ song, placement = "overlay" }: { song: Song; placem
       size="icon"
       aria-label={`${isCurrentSong && isPlaying ? "Pause" : "Play"} ${song.title}`}
       title={`${isCurrentSong && isPlaying ? "Pause" : "Play"} ${song.title}`}
+      aria-pressed={isCurrentSong && isPlaying}
+      data-playing={isCurrentSong && isPlaying}
       onClick={handlePlay}
       className={`play-fab ${placement === "inline" ? "play-fab-inline" : "play-fab-overlay"} ${isCurrentSong ? "is-current" : ""}`}
     >

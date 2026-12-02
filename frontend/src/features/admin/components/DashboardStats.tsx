@@ -16,10 +16,10 @@ const DashboardStats = () => {
   }, [fetchStats]);
 
   const statsData = [
-    { icon: ListMusic, label: "Total songs", value: stats.totalSongs, bgColor: "bg-emerald-500/10", iconColor: "text-emerald-300" },
-    { icon: Library, label: "Total albums", value: stats.totalAlbums, bgColor: "bg-violet-500/10", iconColor: "text-violet-300" },
-    { icon: Users2, label: "Total artists", value: stats.totalArtist, bgColor: "bg-orange-500/10", iconColor: "text-orange-300" },
-    { icon: PlayCircle, label: "Listeners", value: stats.totalUsers, bgColor: "bg-sky-500/10", iconColor: "text-sky-300" },
+    { icon: ListMusic, label: "Total songs", value: stats.totalSongs, bgColor: "bg-white/[0.04]", iconColor: "text-[var(--text-secondary)]" },
+    { icon: Library, label: "Total albums", value: stats.totalAlbums, bgColor: "bg-white/[0.04]", iconColor: "text-[var(--text-secondary)]" },
+    { icon: Users2, label: "Total artists", value: stats.totalArtist, bgColor: "bg-white/[0.04]", iconColor: "text-[var(--text-secondary)]" },
+    { icon: PlayCircle, label: "Registered users", value: stats.totalUsers, bgColor: "bg-white/[0.04]", iconColor: "text-[var(--text-secondary)]" },
   ];
 
   return (

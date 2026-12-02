@@ -13,7 +13,7 @@ export default function Topbar() {
   const pathname = usePathname();
   const { isAdmin } = useAuthStore();
   const { enabled, isLoaded, user } = useAppAuth();
-  const { albums, isLoading, fetchAlbums } = useMusicStore();
+  const { albums, albumsLoading, albumsError, fetchAlbums } = useMusicStore();
   const [libraryOpen, setLibraryOpen] = useState(false);
   const inAlbum = pathname?.startsWith("/albums/") ?? false;
 
@@ -77,22 +77,22 @@ export default function Topbar() {
           <section className="library-popover" id="library-panel" aria-label="Your album collection">
             <div className="library-popover-heading">
               <div>
-                <span className="section-kicker">Your collection</span>
-                <h2>Albums</h2>
+                <span className="section-kicker">Album catalog</span>
+                <h2>Browse albums</h2>
               </div>
               <span className="collection-count">{albums.length.toString().padStart(2, "0")}</span>
             </div>
             <div className="library-list">
-              {isLoading && albums.length === 0 ? (
+              {albumsLoading && albums.length === 0 ? (
                 <div className="library-empty">Loading your albums…</div>
-              ) : albums.length ? albums.map((album) => (
+              ) : albumsError ? <div className="library-empty" role="alert">{albumsError}</div> : albums.length ? albums.map((album) => (
                 <Link href={`/albums/${album._id}`} key={album._id} className="library-item" onClick={() => setLibraryOpen(false)}>
                   <img src={album.imageUrl} alt={`${album.title} cover`} />
                   <span><strong>{album.title}</strong><small>{album.artist}</small></span>
                   <span className="library-item-arrow" aria-hidden="true">↗</span>
                 </Link>
               )) : (
-                <div className="library-empty">Albums you add will appear here.</div>
+                <div className="library-empty">No albums are available in the catalog yet.</div>
               )}
             </div>
           </section>

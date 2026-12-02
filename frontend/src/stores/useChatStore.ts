@@ -9,6 +9,8 @@ interface ChatStore {
   fetchUsers: () => Promise<void>;
   isLoading: boolean;
   error: string | null;
+  messagesLoading: boolean;
+  messagesError: string | null;
   socket: Socket;
   isConnected: boolean;
   onlineUsers: Set<string>;
@@ -28,10 +30,13 @@ const socket = io(socketUrl.replace(/\/$/, ""), {
   withCredentials: true,
 });
 
+let messageRequest = 0;
 export const useChatStore = create<ChatStore>((set, get) => ({
   users: [],
   isLoading: false,
   error: null,
+  messagesLoading: false,
+  messagesError: null,
   socket,
   isConnected: false,
   onlineUsers: new Set(),
@@ -62,8 +67,8 @@ export const useChatStore = create<ChatStore>((set, get) => ({
     socket.on("user_disconnected", (disconnectedUserId: string) => {
       set((state) => ({ onlineUsers: new Set([...state.onlineUsers].filter((id) => id !== disconnectedUserId)) }));
     });
-    socket.on("receive_message", (message: Message) => set((state) => ({ messages: [...state.messages, message] })));
-    socket.on("message_sent", (message: Message) => set((state) => ({ messages: [...state.messages, message] })));
+    socket.on("receive_message", (message: Message) => set((state) => { const selected = state.selectedUser?.clerkId; return selected && [message.senderId, message.receiverId].includes(selected) ? { messages: [...state.messages, message] } : {}; }));
+    socket.on("message_sent", (message: Message) => set((state) => { const selected = state.selectedUser?.clerkId; return selected && [message.senderId, message.receiverId].includes(selected) ? { messages: [...state.messages, message] } : {}; }));
     socket.on("activities_updated", ({ userId: updatedUserId, activity }: { userId: string; activity: string }) => {
       set((state) => {
         const userActivities = new Map(state.userActivities);
@@ -83,15 +88,16 @@ export const useChatStore = create<ChatStore>((set, get) => ({
     socket.emit("send_message", { receiverId, senderId, content });
   },
   fetchMessages: async (userId: string) => {
-    set({ isLoading: true, error: null });
+    const request = ++messageRequest;
+    set({ messages: [], messagesLoading: true, messagesError: null });
     try {
       const response = await axiosInstance.get<Message[]>(`/users/messages/${userId}`);
-      set({ messages: response.data });
+      if (request === messageRequest) set({ messages: response.data });
     } catch (error: unknown) {
-      set({ error: getErrorMessage(error, "Unable to load messages") });
+      if (request === messageRequest) set({ messagesError: getErrorMessage(error, "Unable to load messages") });
     } finally {
-      set({ isLoading: false });
+      if (request === messageRequest) set({ messagesLoading: false });
     }
   },
-  setSelectedUser: (user) => set({ selectedUser: user }),
+  setSelectedUser: (user) => { messageRequest++; set({ selectedUser: user, messages: [], messagesLoading: true, messagesError: null }); void get().fetchMessages(user.clerkId); },
 }));
