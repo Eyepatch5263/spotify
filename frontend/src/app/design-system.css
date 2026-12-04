@@ -1,21 +1,21 @@
 /* Soundroom listening system: charcoal, botanical emerald, and warm ivory. */
 :root {
   color-scheme: dark;
-  --ink: #101211;
-  --surface: #171b19;
-  --surface-raised: #1d2421;
-  --surface-soft: #202824;
-  --surface-tint: #252d29;
-  --line: rgba(230, 238, 232, .10);
-  --line-strong: rgba(230, 238, 232, .17);
-  --text-primary: #f3f3ed;
-  --text-secondary: #c2c8c2;
-  --text-muted: #929b94;
-  --accent: #79e0b0;
-  --accent-strong: #9aebc5;
-  --accent-contrast: #10251b;
-  --support: #b8c5b5;
-  --focus: #79e0b0;
+  --ink: #111510;
+  --surface: #1a201b;
+  --surface-raised: #202820;
+  --surface-soft: #222a23;
+  --surface-tint: #2b352c;
+  --line: rgba(235, 234, 222, .11);
+  --line-strong: rgba(235, 234, 222, .19);
+  --text-primary: #f2efe4;
+  --text-secondary: #c3c9be;
+  --text-muted: #969d91;
+  --accent: #a7c9b2;
+  --accent-strong: #c0dbc8;
+  --accent-contrast: #142218;
+  --support: #d18a73;
+  --focus: #bad7c3;
   --background: 140 5% 7%;
   --foreground: 60 17% 94%;
   --card: 150 10% 12%;
@@ -43,21 +43,21 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --ink: #f4f2ea;
-  --surface: #faf9f4;
-  --surface-raised: #fffefa;
-  --surface-soft: #eeede4;
-  --surface-tint: #e6e7dc;
+  --ink: #f4f1e7;
+  --surface: #fbf9f1;
+  --surface-raised: #fffdf5;
+  --surface-soft: #ecece1;
+  --surface-tint: #e0e5d9;
   --line: rgba(30, 44, 35, .12);
   --line-strong: rgba(30, 44, 35, .20);
-  --text-primary: #202722;
-  --text-secondary: #465249;
-  --text-muted: #68736b;
-  --accent: #237b55;
-  --accent-strong: #185f40;
-  --accent-contrast: #fbfff9;
-  --support: #5e6d5d;
-  --focus: #237b55;
+  --text-primary: #1d2a21;
+  --text-secondary: #45554a;
+  --text-muted: #68766b;
+  --accent: #285d42;
+  --accent-strong: #1f4a34;
+  --accent-contrast: #fbf9f1;
+  --support: #b96650;
+  --focus: #285d42;
   --background: 48 26% 94%;
   --foreground: 140 10% 15%;
   --card: 48 100% 99%;
@@ -2663,3 +2663,18 @@ html, body { overflow-x: clip; }
 .feature-hero.is-empty .feature-title { font-size: clamp(30px, 3.2vw, 42px); }
 .feature-hero.is-empty .feature-art-wrap { display: none; }
 .featured-pick-list { margin: 0; padding: 0; list-style: none; }
+
+/* Editorial system cues: precise rules, paper-warm surfaces, and restrained movement. */
+.section-kicker { letter-spacing: .13em; }
+.skeleton-shimmer { background-color: var(--surface-soft); background-image: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--text-primary) 5%, transparent) 45%, transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .skeleton-shimmer { animation: none !important; } }
+
+/* A subtle paper-grid cue in light mode, paired with Soundroom's dark pine default. */
+:root[data-theme="light"] .music-main {
+  background-image: linear-gradient(rgba(40, 93, 66, .018) 1px, transparent 1px), linear-gradient(90deg, rgba(40, 93, 66, .018) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+:root[data-theme="light"] .app-header { background: color-mix(in srgb, var(--surface) 95%, transparent); }
+:root[data-theme="light"] .feature-hero { background-color: color-mix(in srgb, var(--surface-soft) 84%, var(--ink)); }
+:root[data-theme="light"] .player-bar { background: var(--surface); }
+.section-heading h2, .conversation-rail-heading h2, .chat-no-selection h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.035em; }

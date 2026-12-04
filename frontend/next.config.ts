@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Vercel manages its own output; standalone remains the self-hosted/Docker default.
+  output: process.env.VERCEL ? undefined : "standalone",
   reactStrictMode: true,
 };
 

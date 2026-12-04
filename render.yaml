@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: soundroom-socket
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: MONGO_DB_URI
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: CLIENT_URL
+        sync: false
