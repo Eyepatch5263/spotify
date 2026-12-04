@@ -75,7 +75,7 @@ const AddSongDialog = () => {
     return (
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
-                <Button className="bg-emerald-500 hover:bg-emerald-600 text-black">
+                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
                     <Plus className="h-4 w-4 items-center flex" />
                     Add Song
                 </Button>
@@ -97,7 +97,7 @@ const AddSongDialog = () => {
                         <div className='text-center'>
                             {files.image ? (
                                 <div className='space-y-2'>
-                                    <div className='text-sm text-emerald-500'>Image selected:</div>
+                                    <div className='text-sm text-primary'>Image selected:</div>
                                     <div className='text-xs text-zinc-400'>{files.image.name.slice(0, 20)}</div>
                                 </div>
                             ) : (

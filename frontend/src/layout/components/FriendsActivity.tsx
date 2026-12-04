@@ -22,7 +22,7 @@ const FriendsActivity = () => {
           <p className="eyebrow">LIVE NOW</p>
           <h2 className="mt-1 text-sm font-bold tracking-tight text-zinc-100">Friends activity</h2>
         </div>
-        <div className="grid size-8 place-items-center rounded-full bg-emerald-300/10 text-emerald-300">
+        <div className="grid size-8 place-items-center rounded-full bg-primary/10 text-primary">
           <Users className="size-4" />
         </div>
       </div>
@@ -43,7 +43,7 @@ const FriendsActivity = () => {
                       <AvatarImage src={friend.imageUrl} alt={friend.fullName} />
                       <AvatarFallback>{friend.fullName?.[0] ?? "?"}</AvatarFallback>
                     </Avatar>
-                    <span className={`absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-[#101411] ${isOnline ? "bg-emerald-300" : "bg-zinc-600"}`} aria-label={isOnline ? "Online" : "Offline"} />
+                    <span className={`absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-[var(--ink)] ${isOnline ? "bg-primary" : "bg-zinc-600"}`} aria-label={isOnline ? "Online" : "Offline"} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
@@ -52,7 +52,7 @@ const FriendsActivity = () => {
                     </div>
                     {isListening ? (
                       <>
-                        <p className="mt-1 truncate text-xs text-emerald-100">{trackTitle}</p>
+                        <p className="mt-1 truncate text-xs text-primary/90">{trackTitle}</p>
                         <p className="truncate text-[11px] text-zinc-500">{artist || "Listening now"}</p>
                       </>
                     ) : <p className="mt-1 text-[11px] text-zinc-600">{isOnline ? "Around, not playing" : "Offline"}</p>}
@@ -71,7 +71,7 @@ const FriendsActivity = () => {
 function LoginPrompt() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-6 py-8 text-center">
-      <div className="mb-4 grid size-14 place-items-center rounded-2xl border border-emerald-300/15 bg-emerald-300/[0.07] text-emerald-300">
+      <div className="mb-4 grid size-14 place-items-center rounded-2xl border border-primary/20 bg-primary/[0.07] text-primary">
         <Headphones className="size-6" />
       </div>
       <h3 className="text-sm font-semibold text-zinc-200">Your people, currently on.</h3>

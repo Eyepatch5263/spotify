@@ -21,7 +21,7 @@ const LeftSideBar = () => {
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
       <div className="sidebar-card flex items-center gap-3 px-3 py-3 sm:px-4">
-        <div className="brand-disc grid size-10 shrink-0 place-items-center rounded-full bg-emerald-300 text-[#08120b] shadow-[0_0_24px_rgba(113,228,162,.16)]">
+        <div className="brand-disc grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_0_24px_rgba(99,126,255,.18)]">
           <Disc3 className="size-6" strokeWidth={1.7} />
         </div>
         <div className="hidden min-w-0 sm:block">
@@ -46,7 +46,7 @@ const LeftSideBar = () => {
       <section className="sidebar-card flex min-h-0 flex-1 flex-col px-2 py-3 sm:px-3" aria-label="Your library">
         <div className="flex items-center justify-between px-2 pb-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-zinc-300">
-            <Library className="size-4 text-emerald-300" />
+            <Library className="size-4 text-primary" />
             <span className="hidden sm:inline">Your library</span>
           </div>
           <span className="hidden text-[10px] uppercase tracking-[.12em] text-zinc-600 sm:inline">Albums</span>

@@ -17,7 +17,7 @@ type SectionGridProps = {
 const SectionGrid = ({ title, songs, isLoading, error, onRetry }: SectionGridProps) => {
   const [showAll, setShowAll] = useState(false);
   if (isLoading && songs.length === 0) return <section className="shelf-section" aria-busy="true"><FeaturedGridSkeleton /></section>;
-  if (songs.length === 0) return <section className="shelf-section shelf-empty" aria-label={title}><div className="section-heading"><div><p className="section-kicker">Listening shelf</p><h2>{title}</h2></div></div><p role={error ? "alert" : "status"}>{error ? "This shelf could not be loaded." : "No tracks in this shelf yet."}</p>{error && onRetry && <button className="browse-toggle" type="button" onClick={onRetry}>Try again</button>}</section>;
+  if (songs.length === 0) return <section className="shelf-section shelf-empty" aria-label={title}><div className="section-heading"><div><p className="section-kicker">Listening shelf</p><h2>{title}</h2></div></div><div className="shelf-empty-note"><span className="shelf-empty-index" aria-hidden="true">—</span><p role={error ? "alert" : "status"}>{error ? "This shelf could not be loaded." : "Nothing in the rotation yet. Your next repeat will find its place here."}</p>{error && onRetry && <button className="browse-toggle" type="button" onClick={onRetry}>Try again</button>}</div></section>;
   const visibleSongs = showAll ? songs : songs.slice(0, 5);
 
   return (

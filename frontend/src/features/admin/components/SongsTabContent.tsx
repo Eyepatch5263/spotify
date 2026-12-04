@@ -9,9 +9,9 @@ const SongsTabContent = () => {
 			<CardHeader>
 				<div className='flex items-center justify-between'>
 					<div>
-						<CardTitle className='flex items-center gap-2'>
-							<Music className='size-5 text-emerald-500' />
-							Songs Library
+							<CardTitle className='flex items-center gap-2'>
+								<Music className='size-5 text-primary' />
+								Songs Library
 						</CardTitle>
 						<CardDescription className='mt-1'>Manage your music tracks</CardDescription>
 					</div>

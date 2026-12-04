@@ -53,9 +53,9 @@ const ChatPage = () => {
                         {!ownMessage && <Avatar className="size-7 shrink-0 border border-white/10"><AvatarImage src={selectedUser.imageUrl} alt={selectedUser.fullName} /><AvatarFallback>{selectedUser.fullName[0]}</AvatarFallback></Avatar>}
                         <div className="message-bubble" data-own={ownMessage}>
                           <p className="whitespace-pre-wrap break-words text-xs leading-relaxed sm:text-sm">{message.content}</p>
-                          <time className={`mt-1.5 block text-right text-[9px] ${ownMessage ? "text-emerald-100/60" : "text-zinc-600"}`} dateTime={message.createdAt}>{formatTime(message.createdAt)}</time>
+                          <time className={`mt-1.5 block text-right text-[9px] ${ownMessage ? "text-primary/70" : "text-zinc-600"}`} dateTime={message.createdAt}>{formatTime(message.createdAt)}</time>
                         </div>
-                        {ownMessage && <Avatar className="size-7 shrink-0 border border-emerald-300/20"><AvatarImage src={user?.imageUrl} alt={user?.fullName || "You"} /><AvatarFallback>{user?.firstName?.[0] || "Y"}</AvatarFallback></Avatar>}
+                        {ownMessage && <Avatar className="size-7 shrink-0 border border-primary/20"><AvatarImage src={user?.imageUrl} alt={user?.fullName || "You"} /><AvatarFallback>{user?.firstName?.[0] || "Y"}</AvatarFallback></Avatar>}
                       </div>
                     );
                   })}

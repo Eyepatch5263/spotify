@@ -30,7 +30,7 @@ const MessageInput = () => {
           className="h-10 border-0 bg-transparent text-xs text-white shadow-none placeholder:text-zinc-600 focus-visible:ring-0 sm:text-sm"
           onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); handleSend(); } }}
         />
-        <Button aria-label="Send message" size="icon" onClick={handleSend} disabled={!trimmedMessage} className="size-9 shrink-0 rounded-xl bg-emerald-300 text-[#08120b] transition hover:bg-emerald-200 disabled:bg-white/[0.06] disabled:text-zinc-600">
+        <Button aria-label="Send message" size="icon" onClick={handleSend} disabled={!trimmedMessage} className="size-9 shrink-0 rounded-xl bg-primary text-primary-foreground transition hover:bg-primary/90 disabled:bg-white/[0.06] disabled:text-zinc-600">
           <Send className="size-4" />
         </Button>
       </div>

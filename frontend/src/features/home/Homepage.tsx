@@ -35,14 +35,14 @@ const Homepage = () => {
     <div className="page-content home-page">
       <section className="welcome-row">
         <div>
-          <p className="section-kicker">The listening index <span aria-hidden="true">/</span> New rotation</p>
+          <p className="section-kicker">Soundroom <span aria-hidden="true">/</span> The listening index</p>
           <h1 className="display-heading">A little room for good music<span>{greetingName}</span>.</h1>
         </div>
-        <p className="welcome-note">Discover tracks from your catalog, then let the next one find you.</p>
+          <p className="welcome-note">A shared listening room for the records you love and the people you keep close.</p>
       </section>
 
       <FeaturedSection />
-      <div className="home-shelves">
+      <div className="home-shelves" id="listening-shelves">
         <SectionGrid title="Made for you" songs={madeForYouSong} isLoading={madeForYouLoading} error={madeForYouError} onRetry={fetchMadeForYou} />
         <SectionGrid title="Trending right now" songs={trendingSong} isLoading={trendingLoading} error={trendingError} onRetry={fetchTrendingSong} />
       </div>

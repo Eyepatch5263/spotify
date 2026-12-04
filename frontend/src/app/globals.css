@@ -4,34 +4,34 @@
 
 :root {
   color-scheme: dark;
-  --background: 158 13% 5%;
-  --foreground: 150 14% 94%;
-  --card: 158 10% 9%;
-  --card-foreground: 150 14% 94%;
-  --popover: 158 10% 9%;
-  --popover-foreground: 150 14% 94%;
-  --primary: 148 68% 67%;
-  --primary-foreground: 158 20% 7%;
-  --secondary: 155 9% 15%;
-  --secondary-foreground: 150 14% 94%;
-  --muted: 158 8% 13%;
-  --muted-foreground: 153 8% 62%;
-  --accent: 155 9% 16%;
-  --accent-foreground: 150 14% 94%;
+  --background: 230 20% 7%;
+  --foreground: 45 20% 94%;
+  --card: 230 17% 12%;
+  --card-foreground: 45 20% 94%;
+  --popover: 230 17% 12%;
+  --popover-foreground: 45 20% 94%;
+  --primary: 228 100% 78%;
+  --primary-foreground: 230 30% 10%;
+  --secondary: 230 15% 18%;
+  --secondary-foreground: 45 20% 94%;
+  --muted: 230 15% 18%;
+  --muted-foreground: 228 13% 67%;
+  --accent: 230 14% 18%;
+  --accent-foreground: 45 20% 94%;
   --destructive: 0 72% 58%;
   --destructive-foreground: 0 0% 98%;
-  --border: 155 9% 18%;
-  --input: 155 9% 18%;
-  --ring: 148 68% 67%;
+  --border: 230 12% 25%;
+  --input: 230 12% 25%;
+  --ring: 228 100% 78%;
   --radius: 1rem;
-  --ink: #080b09;
-  --panel: #101411;
-  --panel-raised: #151b17;
+  --ink: #10131e;
+  --panel: #171b29;
+  --panel-raised: #1e2333;
   --line: rgba(255, 255, 255, 0.075);
-  --text-primary: #f2f5f2;
-  --text-muted: #929b95;
-  --signal: #71e4a2;
-  --signal-strong: #9bf1bd;
+  --text-primary: #f4f2ec;
+  --text-muted: #9ba2b8;
+  --signal: #8fa5ff;
+  --signal-strong: #b4c2ff;
 }
 
 * {
@@ -69,7 +69,7 @@ textarea:focus-visible {
 }
 
 ::selection {
-  color: #08120b;
+  color: #11172a;
   background: var(--signal);
 }
 
@@ -81,8 +81,8 @@ textarea:focus-visible {
   min-height: 520px;
   padding: 10px;
   background:
-    radial-gradient(ellipse at 50% -25%, rgba(87, 158, 111, 0.13), transparent 58%),
-    linear-gradient(145deg, #080b09 0%, #0a0d0b 48%, #090b0a 100%);
+    radial-gradient(ellipse at 50% -25%, rgba(123, 143, 255, 0.13), transparent 58%),
+    linear-gradient(145deg, #0d1018 0%, #10131e 48%, #0c0f18 100%);
 }
 
 .app-frame {
@@ -102,7 +102,7 @@ textarea:focus-visible {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: rgba(15, 19, 16, 0.94);
+  background: rgba(19, 22, 33, 0.94);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
 }
 
@@ -119,7 +119,7 @@ textarea:focus-visible {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, rgba(22, 30, 25, 0.95), rgba(13, 17, 14, 0.98) 48%);
+  background: linear-gradient(180deg, rgba(27, 33, 51, 0.95), rgba(15, 18, 28, 0.98) 48%);
 }
 
 .music-main::before {
@@ -128,7 +128,7 @@ textarea:focus-visible {
   height: 260px;
   pointer-events: none;
   content: "";
-  background: radial-gradient(ellipse at 52% -35%, rgba(96, 181, 123, 0.17), transparent 70%);
+  background: radial-gradient(ellipse at 52% -35%, rgba(127, 148, 255, 0.17), transparent 70%);
 }
 
 .activity-rail {
@@ -140,18 +140,18 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   padding: 0 18px;
-  background: rgba(17, 22, 19, 0.96);
+  background: rgba(21, 25, 38, 0.96);
   backdrop-filter: blur(24px);
 }
 
 .sidebar-card {
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: rgba(17, 22, 19, 0.9);
+  background: rgba(21, 25, 38, 0.9);
 }
 
 .sidebar-link {
-  color: #aab2ac;
+  color: #b0b6c9;
   transition: color 180ms ease, background 180ms ease, transform 180ms ease;
 }
 
@@ -204,7 +204,7 @@ textarea:focus-visible {
   margin: 8px 0 30px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 24px;
-  background: linear-gradient(115deg, rgba(39, 72, 51, 0.85), rgba(20, 35, 27, 0.92) 46%, rgba(12, 18, 15, 0.98));
+  background: linear-gradient(115deg, rgba(43, 56, 105, 0.88), rgba(26, 33, 58, 0.94) 46%, rgba(14, 17, 28, 0.98));
   box-shadow: inset 0 1px rgba(255,255,255,.04), 0 28px 60px rgba(0,0,0,.22);
 }
 
@@ -222,7 +222,7 @@ textarea:focus-visible {
   width: 320px;
   height: 240px;
   border-radius: 50%;
-  background: rgba(116, 228, 162, 0.12);
+  background: rgba(143, 165, 255, 0.14);
 }
 
 .feature-hero::after {
@@ -231,7 +231,7 @@ textarea:focus-visible {
   width: 280px;
   height: 240px;
   border-radius: 50%;
-  background: rgba(77, 135, 93, 0.16);
+  background: rgba(84, 108, 205, 0.16);
 }
 
 .feature-copy {
@@ -275,7 +275,7 @@ textarea:focus-visible {
 }
 
 .music-card:hover {
-  border-color: rgba(113, 228, 162, 0.19);
+  border-color: rgba(143, 165, 255, 0.24);
   background: rgba(255, 255, 255, 0.052);
   transform: translateY(-4px);
 }
@@ -284,7 +284,7 @@ textarea:focus-visible {
   overflow: hidden;
   aspect-ratio: 1;
   border-radius: 14px;
-  background: #202822;
+  background: #262d40;
 }
 
 .music-card-art img {
@@ -307,15 +307,15 @@ textarea:focus-visible {
   height: 48px;
   border: 0;
   border-radius: 999px;
-  color: #0b120d;
+  color: #11172a;
   background: var(--signal);
-  box-shadow: 0 8px 25px rgba(79, 207, 129, 0.24);
+  box-shadow: 0 8px 25px rgba(99, 126, 255, 0.24);
   transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
 .play-fab:hover {
   background: var(--signal-strong);
-  box-shadow: 0 10px 32px rgba(79, 207, 129, 0.32);
+  box-shadow: 0 10px 32px rgba(99, 126, 255, 0.32);
   transform: scale(1.06);
 }
 
@@ -336,35 +336,35 @@ textarea:focus-visible {
   max-width: min(72%, 580px);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 18px 18px 18px 5px;
-  background: #1b221e;
+  background: #1c2232;
   padding: 11px 14px;
 }
 
 .message-bubble[data-own="true"] {
-  border-color: rgba(113, 228, 162, 0.18);
+  border-color: rgba(143, 165, 255, 0.24);
   border-radius: 18px 18px 5px 18px;
-  background: rgba(47, 103, 69, 0.72);
+  background: rgba(46, 59, 117, 0.72);
 }
 
 .admin-surface {
   min-height: 100dvh;
   padding: clamp(18px, 4vw, 42px);
   background:
-    radial-gradient(ellipse at 80% 0, rgba(91, 160, 108, 0.12), transparent 38%),
-    linear-gradient(145deg, #090c0a, #101511 52%, #0a0c0b);
+    radial-gradient(ellipse at 80% 0, rgba(108, 129, 231, 0.14), transparent 38%),
+    linear-gradient(145deg, #0c0f18, #141827 52%, #0d1019);
 }
 
 .soft-panel {
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: rgba(17, 22, 19, 0.78);
+  background: rgba(19, 22, 33, 0.78);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
 }
 
 .skeleton-shimmer {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(110deg, #171d19 8%, #202922 18%, #171d19 33%);
+  background: linear-gradient(110deg, #1a1e2c 8%, #252b3e 18%, #1a1e2c 33%);
   background-size: 200% 100%;
   animation: shimmer 1.35s linear infinite;
 }
