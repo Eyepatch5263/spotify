@@ -3,12 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 type Theme = "light" | "dark";
-type ThemeContextValue = {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-  toggleTheme: () => void;
-};
-
+type ThemeContextValue = { theme: Theme; setTheme: (theme: Theme) => void; toggleTheme: () => void };
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function applyTheme(theme: Theme) {
@@ -19,27 +14,19 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [theme, setThemeState] = useState<Theme>("dark");
-
+  const [theme, setThemeState] = useState<Theme>("light");
   useEffect(() => {
     const saved = window.localStorage.getItem("soundroom-theme");
-    const initialTheme: Theme = saved === "light" ? "light" : "dark";
+    const initialTheme: Theme = saved === "dark" ? "dark" : "light";
     setThemeState(initialTheme);
     applyTheme(initialTheme);
   }, []);
-
   const setTheme = (nextTheme: Theme) => {
     setThemeState(nextTheme);
     window.localStorage.setItem("soundroom-theme", nextTheme);
     applyTheme(nextTheme);
   };
-
-  const value = useMemo<ThemeContextValue>(() => ({
-    theme,
-    setTheme,
-    toggleTheme: () => setTheme(theme === "dark" ? "light" : "dark"),
-  }), [theme]);
-
+  const value = useMemo<ThemeContextValue>(() => ({ theme, setTheme, toggleTheme: () => setTheme(theme === "dark" ? "light" : "dark") }), [theme]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
